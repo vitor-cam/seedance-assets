@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Seedance Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F5F4F0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+.app{width:100%;max-width:420px;background:#fff;border:0.5px solid #E0DED8;border-radius:16px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.header{padding:1.1rem 1.25rem .7rem;border-bottom:0.5px solid #E0DED8;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Fraunces',serif;font-size:16px;color:#1a1a1a}
+.logo em{font-style:italic;font-weight:400}
+.badge{display:flex;align-items:center;gap:5px;font-size:10px;color:#1D9E75;background:#E1F5EE;padding:3px 9px;border-radius:20px}
+.dot{width:5px;height:5px;border-radius:50%;background:#1D9E75}
+.body{padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#999;font-weight:500}
+.input-row{position:relative}
+.input-row input{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 38px 10px 12px;border:0.5px solid #E0DED8;border-radius:10px;background:#F9F8F5;color:#1a1a1a;outline:none;transition:border .15s}
+.input-row input:focus{border-color:#999}
+.arr{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:#bbb;pointer-events:none}
+.sep{border:none;border-top:0.5px solid #E0DED8}
+.btn-row{display:flex;gap:8px}
+.opt{flex:1;padding:9px 6px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;border:0.5px solid #E0DED8;border-radius:10px;background:#F9F8F5;color:#888;cursor:pointer;transition:all .15s;text-align:center;line-height:1.4}
+.opt:hover{border-color:#ccc;color:#333}
+.opt.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.opt .ico{display:block;font-size:15px;margin-bottom:2px}
+.opt .nm{display:block;font-size:12px}
+.opt .sub{display:block;font-size:10px;opacity:.55;margin-top:1px}
+.btn-main{width:100%;padding:13px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;background:#1a1a1a;color:#fff;border:none;border-radius:10px;cursor:pointer;transition:opacity .15s}
+.btn-main:hover{opacity:.85}
+.btn-main:disabled{opacity:.3;cursor:not-allowed}
+.footer-pad{padding:0 1.25rem 1.25rem}
+.scr{display:none;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;text-align:center;gap:.9rem;min-height:260px}
+.scr.on{display:flex}
+.scr-ico{font-size:32px}
+.scr-title{font-family:'Fraunces',serif;font-size:17px;color:#1a1a1a}
+.scr-title em{font-style:italic}
+.scr-sub{font-size:12px;color:#888;line-height:1.7;max-width:280px}
+.prog{width:100%;max-width:260px;height:2px;background:#F0EEE9;border-radius:2px;overflow:hidden}
+.prog-bar{height:100%;background:#1a1a1a;border-radius:2px;transition:width .5s ease}
+.step-txt{font-size:11px;color:#bbb;font-style:italic}
+.result-box{width:100%;border:0.5px solid #E0DED8;border-radius:10px;overflow:hidden}
+.result-inner{padding:1rem;font-size:12px;color:#666;line-height:1.7;text-align:left}
+.result-url{color:#185FA5;word-break:break-all;cursor:pointer;text-decoration:underline}
+.task-id{font-size:10px;color:#bbb;margin-top:6px}
+.btn-sec{padding:10px 22px;font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;background:transparent;color:#1a1a1a;border:0.5px solid #ccc;border-radius:10px;cursor:pointer}
+.btn-sec:hover{background:#F9F8F5}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="header">
+    <span class="logo">Seed<em>ance</em> Studio</span>
+    <div class="badge"><div class="dot"></div>Online</div>
+  </div>
+
+  <div id="form">
+    <div class="body">
+
+      <div class="field">
+        <span class="label">Produto</span>
+        <div class="input-row">
+          <input type="text" id="produto" placeholder="Cole o link ou descreva o produto..." />
+          <span class="arr">↗</span>
+        </div>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="field">
+        <span class="label">Género</span>
+        <div class="btn-row">
+          <button class="opt on" onclick="selGenero(this,'feminino')">
+            <span class="ico">♀</span><span class="nm">Feminino</span>
+          </button>
+          <button class="opt" onclick="selGenero(this,'masculino')">
+            <span class="ico">♂</span><span class="nm">Masculino</span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="field">
+        <span class="label">Música</span>
+        <div class="btn-row">
+          <button class="opt on" onclick="sel(this,'musica','calma')">
+            <span class="ico">♩</span><span class="nm">Calma</span><span class="sub">Piano suave</span>
+          </button>
+          <button class="opt" onclick="sel(this,'musica','animada')">
+            <span class="ico">♪</span><span class="nm">Animada</span><span class="sub">Ritmo alegre</span>
+          </button>
+          <button class="opt" onclick="sel(this,'musica','auto')">
+            <span class="ico">✦</span><span class="nm">Auto</span><span class="sub">IA escolhe</span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="field">
+        <span class="label" id="nac-label">Nacionalidade</span>
+        <div class="btn-row" id="nac-btns">
+          <button class="opt on" onclick="sel(this,'nacionalidade','portuguesa')" id="nac-0">
+            <span class="ico">🇵🇹</span><span class="nm" id="nac-nm-0">Portuguesa</span>
+          </button>
+          <button class="opt" onclick="sel(this,'nacionalidade','francesa')" id="nac-1">
+            <span class="ico">🇫🇷</span><span class="nm" id="nac-nm-1">Francesa</span>
+          </button>
+          <button class="opt" onclick="sel(this,'nacionalidade','inglesa')" id="nac-2">
+            <span class="ico">🇬🇧</span><span class="nm" id="nac-nm-2">Inglesa</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div class="footer-pad">
+      <button class="btn-main" id="btn" onclick="gerar()">Gerar vídeo →</button>
+    </div>
+  </div>
+
+  <div class="scr" id="proc">
+    <div class="scr-ico">◎</div>
+    <div class="scr-title">A IA está a <em>trabalhar</em></div>
+    <p class="scr-sub" id="proc-txt">A analisar o produto...</p>
+    <div class="prog"><div class="prog-bar" id="pbar" style="width:0%"></div></div>
+    <span class="step-txt" id="proc-step">1 / 5</span>
+  </div>
+
+  <div class="scr" id="result">
+    <div class="scr-ico">✓</div>
+    <div class="scr-title"><em>Vídeo</em> pronto!</div>
+    <div class="result-box">
+      <div class="result-inner" id="result-body"></div>
+    </div>
+    <button class="btn-sec" onclick="reset()">Criar outro vídeo</button>
+  </div>
+
+  <div class="scr" id="erro">
+    <div class="scr-ico">⚠</div>
+    <div class="scr-title">Algo correu <em>mal</em></div>
+    <p class="scr-sub" id="erro-msg"></p>
+    <button class="btn-sec" onclick="reset()">Tentar novamente</button>
+  </div>
+</div>
+
+<script>
+const WEBHOOK = 'https://n8n-n8n.0gednl.easypanel.host/webhook/gerar-video';
+const state = {genero:'feminino',musica:'calma',nacionalidade:'portuguesa'};
+const NAC_NOMES = {feminino:['Portuguesa','Francesa','Inglesa'],masculino:['Português','Francês','Inglês']};
+const NAC_VALS  = {feminino:['portuguesa','francesa','inglesa'],masculino:['portugues','frances','ingles']};
+
+function sel(btn,key,val){
+  btn.closest('.btn-row').querySelectorAll('.opt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  state[key]=val;
+}
+function selGenero(btn,val){
+  sel(btn,'genero',val);
+  const nomes=NAC_NOMES[val], vals=NAC_VALS[val];
+  const btns=document.getElementById('nac-btns').querySelectorAll('.opt');
+  btns.forEach((b,i)=>{
+    b.classList.remove('on');
+    b.onclick=()=>sel(b,'nacionalidade',vals[i]);
+    document.getElementById('nac-nm-'+i).textContent=nomes[i];
+  });
+  btns[0].classList.add('on');
+  state.nacionalidade=vals[0];
+}
+function show(id){
+  ['form','proc','result','erro'].forEach(s=>{
+    const el=document.getElementById(s);
+    if(s==='form'){el.style.display=s===id?'block':'none';}
+    else{el.classList.toggle('on',s===id);}
+  });
+}
+const passos=[
+  [0,'A analisar o produto...'],
+  [20,'A pesquisar informações relevantes...'],
+  [45,'A criar o roteiro com a IA...'],
+  [70,'A enviar para o Seedance 2.0...'],
+  [88,'A aguardar a geração do vídeo...'],
+];
+async function gerar(){
+  const produto=document.getElementById('produto').value.trim();
+  if(!produto){document.getElementById('produto').focus();return;}
+  show('proc');
+  document.getElementById('btn').disabled=true;
+  let pi=0;
+  const iv=setInterval(()=>{
+    if(pi<passos.length){
+      document.getElementById('pbar').style.width=passos[pi][0]+'%';
+      document.getElementById('proc-txt').textContent=passos[pi][1];
+      document.getElementById('proc-step').textContent=(pi+1)+' / '+passos.length;
+      pi++;
+    }
+  },3000);
+  try{
+    const resp=await fetch(WEBHOOK,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({produto_input:produto,genero:state.genero,musica:state.musica,nacionalidade:state.nacionalidade,modelo:'seedance-2-fast'})
+    });
+    const data=await resp.json();
+    clearInterval(iv);
+    document.getElementById('pbar').style.width='100%';
+    setTimeout(()=>{
+      if(data.sucesso&&data.video_url){
+        document.getElementById('result-body').innerHTML='<p style="margin-bottom:8px">O seu vídeo está pronto:</p><a class="result-url" href="'+data.video_url+'" target="_blank">'+data.video_url+'</a>'+(data.task_id?'<p class="task-id">Task ID: '+data.task_id+'</p>':'');
+        show('result');
+      }else if(data.task_id){
+        document.getElementById('result-body').innerHTML='<p style="margin-bottom:6px">O vídeo está a ser processado.</p><p style="margin-bottom:6px">Pode demorar 1–2 minutos.</p><p class="task-id">Task ID: '+data.task_id+'</p>';
+        show('result');
+      }else{
+        document.getElementById('erro-msg').textContent=data.mensagem||'Erro desconhecido.';
+        show('erro');
+      }
+    },500);
+  }catch(e){
+    clearInterval(iv);
+    document.getElementById('erro-msg').textContent='Erro de ligação: '+e.message;
+    show('erro');
+  }
+}
+function reset(){
+  document.getElementById('produto').value='';
+  document.getElementById('pbar').style.width='0%';
+  document.getElementById('btn').disabled=false;
+  show('form');
+}
+</script>
+</body>
+</html>
